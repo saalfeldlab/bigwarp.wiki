@@ -20,5 +20,26 @@ Landmarks are in the *physical* (not pixel) space of the moving and physical ima
 Landmarks in moving image space are stored in [`movingPts`](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/landmarks/LandmarkTableModel.java#L64),
 landmarks in transformed moving image space in
 [`warpedPoints`](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/landmarks/LandmarkTableModel.java#L85), 
-and landmarks in target image space in [`targetPoints`](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/landmarks/LandmarkTableModel.java#L65).
+and landmarks in target image space in [`targetPts`](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/landmarks/LandmarkTableModel.java#L65).
 
+### Landmark placement
+
+#### Moving
+
+When a landmark `p` is placed in moving image space:
+
+1) `p` is added to the `movingPts` list directly (in physical units).
+2) The warped point is [set if its available](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/landmarks/LandmarkTableModel.java#L711), or [flagged to be updated when needed](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/landmarks/LandmarkTableModel.java#L713).                                                                                                                   
+
+#### Transformed moving
+
+When a landmark `p` is placed in transformed moving space:
+
+1) `p` is added to the `warpedPoints` list directly.
+2) `p` is transformed through the *forward* `currentTransform` and the result is added to `movingPts`
+
+#### Target
+
+When a landmark `p` is placed in target space:
+
+1) `p` is added directly to `targetPts`s
