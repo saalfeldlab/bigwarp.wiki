@@ -1,0 +1,1 @@
+This page describes how landmark points are rendered as "spots" in the BigWarp windows.
