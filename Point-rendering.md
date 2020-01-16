@@ -1,5 +1,12 @@
 This page describes how landmark points are rendered as "spots" in the BigWarp windows.
 
+## Transform
+
+The BigWarp [`currentTransform`](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/BigWarp.java#L233) 
+is an `InvertibleRealTransform` whose forward direction maps points from target to moving space*, and whose inverse direction maps points from moving to target space.
+
+*This is because [transforming moving images to target space requires transforming points from target to moving space](https://github.com/bogovicj/transforms_tutorial/blob/master/resources/2019_DAIS.pdf) 
+
 ## Landmarks
 
 Moving and target landmarks are stored in the [`LandmarkTableModel`](https://github.com/saalfeldlab/bigwarp/blob/master/src/main/java/bigwarp/landmarks/LandmarkTableModel.java).
