@@ -42,4 +42,4 @@ When a landmark `p` is placed in transformed moving space:
 
 When a landmark `p` is placed in target space:
 
-1) `p` is added directly to `targetPts`s
+1) `p` is added directly to `targetPts`
