@@ -1,0 +1,12 @@
+This document describes new features of BigWarp for version 8.0.0, and details their behavior.
+
+=== Displacement field export ===
+
+==== Direction ====
+
+Direction specifies whether the forward, inverse transformation is exported, or both.
+
+A sentence<ref>footnote</ref>.
+Another thing<ref>b</ref>
+
+<references/>
